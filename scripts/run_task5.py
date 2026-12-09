@@ -291,10 +291,9 @@ def evaluate(out, development_dir):
 
 
 if __name__ == "__main__":
-    import os
-    from run_baseline import ROOT
+    from run_baseline import use_project_root
 
-    os.chdir(ROOT)
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("acquire", "evaluate"))
     parser.add_argument("--output-dir", type=Path, default=Path("results/task5"))

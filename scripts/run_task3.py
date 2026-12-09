@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from run_baseline import REVISION, SIZES, output
+from run_baseline import REVISION, SIZES, output, use_project_root
 from run_task2 import CSV_PARAMS, TRACE_DIR, TRACES, sha256, write_csv
 
 SIMULATOR = Path("build/bin/cachesim")
@@ -21,6 +21,20 @@ BASELINES = {
         Path("results/task2/twitter_baseline.csv"), 1000000, "Twitter cluster52"
     ),
 }
+
+
+def parse_s3fifo_summary(summary, trace_path, size, requests, fraction, source):
+    """Return the miss ratio and effective small-queue fraction for one summary."""
+    effective_fraction = Decimal(fraction or "0.10")
+    prefix = f"{trace_path} S3FIFO-{effective_fraction:.4f}-2 cache size"
+    text = summary.strip()
+    match = re.fullmatch(
+        re.escape(prefix) + rf"\s+{size},\s+{requests} req, "
+        r"miss ratio ([01]\.\d{4}), throughput [\d.]+ MQPS", text
+    )
+    if not match or Decimal(match[1]) > 1:
+        raise RuntimeError(f"Unexpected simulator output in {source}: {text!r}")
+    return match[1], effective_fraction
 
 
 def replay(trace, size, fraction, out, commands):
@@ -43,22 +57,16 @@ def replay(trace, size, fraction, out, commands):
     with summary_path.with_suffix(".log").open("w") as log:
         subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
 
-    effective_fraction = Decimal(fraction or "0.10")
     requests = BASELINES[trace][1]
-    prefix = f"{trace_path} S3FIFO-{effective_fraction:.4f}-2 cache size"
-    summary = summary_path.read_text().strip()
-    match = re.fullmatch(
-        re.escape(prefix) + rf"\s+{size},\s+{requests} req, "
-        r"miss ratio ([01]\.\d{4}), throughput [\d.]+ MQPS", summary
-    )
-    if not match or Decimal(match[1]) > 1:
-        raise RuntimeError(f"Unexpected simulator output in {summary_path}: {summary!r}")
-    print(summary, flush=True)
+    summary = summary_path.read_text()
+    ratio, effective_fraction = parse_s3fifo_summary(
+        summary, trace_path, size, requests, fraction, summary_path)
+    print(summary.strip(), flush=True)
     return dict(
         trace=trace, cache_size_objects=size, requests=requests,
         small_queue_fraction=f"{effective_fraction:.2f}",
         small_queue_target_objects=int(size * effective_fraction),
-        miss_ratio=match[1], raw_output=str(summary_path),
+        miss_ratio=ratio, raw_output=str(summary_path),
     )
 
 
@@ -104,6 +112,7 @@ def plot_sweep(rows, out):
 
 
 def main():
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("results/task3"),
                         help="New directory for this run")

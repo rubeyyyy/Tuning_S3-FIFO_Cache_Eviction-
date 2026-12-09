@@ -10,6 +10,7 @@ from hashlib import sha256 as digest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from run_baseline import use_project_root
 from run_task2 import TRACE_DIR, analyze, sha256, write_csv
 from run_task3 import plot_sweep
 from run_task4 import DEFAULT, SIZES, config_id, parameters, read_csv
@@ -356,6 +357,7 @@ def main(out):
 
 
 if __name__ == "__main__":
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=R / "task6")
     main(parser.parse_args().output_dir)

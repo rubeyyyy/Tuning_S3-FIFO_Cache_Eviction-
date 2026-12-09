@@ -7,6 +7,7 @@ from decimal import Decimal
 from itertools import islice
 from pathlib import Path
 
+from run_baseline import use_project_root
 from run_task4 import DEFAULT, SIZES, config_id, parameters, read_csv
 from run_task2 import sha256, write_csv
 from task4_development import BUNDLED, MAX_REQUESTS, PREFIX, profile
@@ -215,6 +216,7 @@ if __name__ == "__main__":
     select_parser.add_argument("trace", type=Path)
     select_parser.add_argument("capacity", type=int)
     args = parser.parse_args()
+    use_project_root()
     if args.action == "train":
         train(args.output_dir)
     else:

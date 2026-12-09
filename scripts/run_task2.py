@@ -3,7 +3,6 @@ import csv
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import platform
 import re
@@ -13,10 +12,8 @@ import subprocess
 from collections import Counter
 from datetime import datetime, timezone
 
-from run_baseline import ALGORITHMS, REVISION, SIZES
+from run_baseline import ALGORITHMS, REVISION, SIZES, use_project_root
 
-ROOT = Path(__file__).resolve().parents[1]
-os.chdir(ROOT)
 OUT = Path("results/task2")
 TRACE_DIR = Path("vendor/libCacheSim/data")
 TRACES = {
@@ -56,9 +53,12 @@ def analyze(name):
             last_seen[object_id] = position
     frequency = Counter(counts.values())
     requests, unique = sum(counts.values()), len(counts)
-    assert sum(frequency.values()) == unique
-    assert sum(k * n for k, n in frequency.items()) == requests
-    assert len(gaps) == requests - unique
+    if sum(frequency.values()) != unique:
+        raise RuntimeError(f"{name}: frequency counts do not sum to unique objects")
+    if sum(k * n for k, n in frequency.items()) != requests:
+        raise RuntimeError(f"{name}: frequency-weighted counts do not sum to requests")
+    if len(gaps) != requests - unique:
+        raise RuntimeError(f"{name}: interaccess gaps do not match repeat requests")
     exact = [dict(trace=name, requests_per_object=k, reuses_per_object=k - 1,
                   objects=n, object_fraction=n / unique,
                   requests=k * n, request_fraction=k * n / requests)
@@ -88,7 +88,18 @@ def analyze(name):
     return summary, exact, bucket_rows
 
 
+def parse_summary(summary, trace, cache_name):
+    """Return cache size, request count, and miss ratio from one cachesim line."""
+    pattern = (re.escape(str(trace)) + " " + re.escape(cache_name)
+               + r" cache size\s+(\d+),\s+(\d+) req, miss ratio (\d+\.\d{4}), throughput [\d.]+ MQPS\n")
+    match = re.fullmatch(pattern, summary)
+    if match is None:
+        raise RuntimeError(f"Unexpected simulator summary: {summary!r}")
+    return match.groups()
+
+
 def main():
+    use_project_root()
     revision = subprocess.check_output(
         ["git", "-C", "vendor/libCacheSim", "rev-parse", "HEAD"], text=True).strip()
     if revision != REVISION:
@@ -110,9 +121,10 @@ def main():
     write_csv(OUT / "reuse_frequency.csv", exact_rows)
     write_csv(OUT / "frequency_buckets.csv", buckets)
 
+    by_trace = {summary["trace"]: summary for summary in summaries}
     name = "twitter_cluster52.csv"
     trace_path = TRACE_DIR / name
-    expected_requests = summaries[1]["total_requests"]
+    expected_requests = by_trace[name]["total_requests"]
     rows, commands = [], []
     for algorithm, cache_name in ALGORITHMS.items():
         for size in SIZES:
@@ -127,12 +139,7 @@ def main():
             with stem.with_suffix(".log").open("w") as log:
                 subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
             raw = summary_path.read_text()
-            pattern = (re.escape(str(trace_path)) + " " + re.escape(cache_name)
-                       + r" cache size\s+(\d+),\s+(\d+) req, miss ratio (\d+\.\d{4}), throughput [\d.]+ MQPS\n")
-            match = re.fullmatch(pattern, raw)
-            if match is None:
-                raise RuntimeError(f"Unexpected simulator summary: {raw!r}")
-            actual_size, requests, ratio = match.groups()
+            actual_size, requests, ratio = parse_summary(raw, trace_path, cache_name)
             if int(actual_size) != size or int(requests) != expected_requests or not 0 <= float(ratio) <= 1:
                 raise RuntimeError(f"Invalid simulator measurement: {raw!r}")
             rows.append(dict(trace=name, algorithm=algorithm, cache_size_objects=size,
@@ -150,7 +157,7 @@ def main():
     if len(original) != 12 or {(r["algorithm"], int(r["cache_size_objects"])) for r in original} != expected_pairs:
         raise RuntimeError("Task 1 is missing expected measurements")
     for row in original:
-        if row["trace"] != "cloudPhysicsIO.txt" or int(row["requests"]) != summaries[0]["total_requests"]:
+        if row["trace"] != "cloudPhysicsIO.txt" or int(row["requests"]) != by_trace["cloudPhysicsIO.txt"]["total_requests"]:
             raise RuntimeError("Task 1 request count or trace mismatch")
         raw = Path(row["raw_output"]).read_text()
         if f"miss ratio {row['miss_ratio']}," not in raw:

@@ -8,10 +8,12 @@ import statistics
 import struct
 import subprocess
 from collections import Counter
+from decimal import Decimal
 from itertools import islice
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from run_baseline import REVISION, use_project_root
 from run_task2 import TRACE_DIR, sha256, write_csv
 
 PREFIX = 20_000
@@ -110,6 +112,12 @@ def profile(ids):
     ), histogram
 
 
+def best_configuration(options, default):
+    """Prefer the lower miss ratio, then the default configuration, then the name."""
+    return min(options, key=lambda row: (
+        Decimal(row["miss_ratio"]), row["config"] != default, row["config"]))
+
+
 def phase_b(root):
     from run_task4 import SIZES, Replay, measure
 
@@ -124,7 +132,7 @@ def phase_b(root):
         if name in BUNDLED:
             path = TRACE_DIR / source
             provenance = dict(source_url=f"https://github.com/1a1a11a/libCacheSim/blob/"
-                              f"40fb623af3793fbe5736bda9a35488d0f366ef6e/data/{source}",
+                              f"{REVISION}/data/{source}",
                               source_sha256=sha256(path))
             ids = bundled_ids(path)
             original_format = path.suffix[1:]
@@ -169,11 +177,12 @@ def phase_b(root):
     for feature in features:
         trace, size = feature["trace"], feature["cache_size_objects"]
         options = [r for r in rows if r["trace"] == trace and r["cache_size_objects"] == size]
-        best.append(min(options, key=lambda r: (r["miss_ratio"], r["config"] != default, r["config"])))
+        best.append(best_configuration(options, default))
     write_csv(out / "best_configurations.csv", best)
 
 
 if __name__ == "__main__":
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("results/task4"))
     download(parser.parse_args().output_dir / "downloads")

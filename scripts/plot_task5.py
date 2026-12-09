@@ -123,6 +123,9 @@ def main(out):
 
 
 if __name__ == "__main__":
+    from run_baseline import use_project_root
+
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("results/task5"))
     main(parser.parse_args().output_dir)

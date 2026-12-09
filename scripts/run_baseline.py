@@ -11,7 +11,6 @@ import subprocess
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
-os.chdir(ROOT)
 REVISION = "40fb623af3793fbe5736bda9a35488d0f366ef6e"
 TRACE = Path("vendor/libCacheSim/data/cloudPhysicsIO.txt")
 TRACE_SHA256 = "1b48334535801ae862d53e9d7623467186eeb93054462b38021fef273cab0439"
@@ -23,7 +22,22 @@ def output(*cmd):
     return subprocess.check_output(cmd, text=True).strip()
 
 
+def use_project_root():
+    os.chdir(ROOT)
+
+
+def parse_summary(summary, trace, cache_name):
+    """Return cache size, request count, and miss ratio from one cachesim line."""
+    pattern = (re.escape(str(trace)) + r" " + re.escape(cache_name)
+               + r" cache size\s+(\d+),\s+(\d+) req, miss ratio (\d+\.\d{4}), throughput [\d.]+ MQPS\n")
+    match = re.fullmatch(pattern, summary)
+    if not match:
+        raise RuntimeError(f"Unexpected simulator output: {summary!r}")
+    return match.groups()
+
+
 def main():
+    use_project_root()
     revision = output("git", "-C", "vendor/libCacheSim", "rev-parse", "HEAD")
     if revision != REVISION:
         raise RuntimeError(f"Expected upstream revision {REVISION}, got {revision}")
@@ -51,12 +65,7 @@ def main():
             with open(stem + ".log", "w") as log:
                 subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
             summary = summary_path.read_text()
-            pattern = (re.escape(str(TRACE)) + r" " + re.escape(cache_name)
-                       + r" cache size\s+(\d+),\s+(\d+) req, miss ratio (\d+\.\d{4}), throughput [\d.]+ MQPS\n")
-            match = re.fullmatch(pattern, summary)
-            if not match:
-                raise RuntimeError(f"Unexpected simulator output: {summary!r}")
-            actual_size, actual_requests, ratio = match.groups()
+            actual_size, actual_requests, ratio = parse_summary(summary, TRACE, cache_name)
             if int(actual_size) != size or int(actual_requests) != requests or not 0 <= float(ratio) <= 1:
                 raise RuntimeError(f"Invalid simulator result: {summary!r}")
             rows.append(dict(trace=TRACE.name, algorithm=algorithm,

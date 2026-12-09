@@ -9,7 +9,7 @@ from decimal import Decimal
 from itertools import product
 from pathlib import Path
 
-from run_baseline import REVISION, SIZES, output
+from run_baseline import REVISION, SIZES, output, use_project_root
 from run_task2 import CSV_PARAMS, TRACE_DIR, TRACES, sha256, write_csv
 from run_task3 import BASELINES, SIMULATOR
 
@@ -31,6 +31,17 @@ def config_id(config):
 def parameters(config):
     small, ghost, threshold = config
     return f"small-size-ratio={small},ghost-size-ratio={ghost},move-to-main-threshold={threshold}"
+
+
+def parse_s3fifo_summary(summary_text, path, size, requests, small, threshold):
+    """Return the miss ratio, or None when the summary is not the expected line."""
+    prefix = f"{path} S3FIFO-{Decimal(small):.4f}-{threshold} cache size"
+    match = re.fullmatch(re.escape(prefix) + rf"\s+{size},\s+{requests} req, "
+                         r"miss ratio ([01]\.\d{4}), throughput [\d.]+ MQPS",
+                         summary_text.strip())
+    if not match or Decimal(match[1]) > 1:
+        return None
+    return match[1]
 
 
 class Replay:
@@ -80,17 +91,14 @@ class Replay:
         with summary.with_suffix(".log").open("w") as log:
             subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=90)
         small, ghost, threshold = config
-        prefix = f"{path} S3FIFO-{Decimal(small):.4f}-{threshold} cache size"
-        match = re.fullmatch(re.escape(prefix) + rf"\s+{size},\s+{requests} req, "
-                             r"miss ratio ([01]\.\d{4}), throughput [\d.]+ MQPS",
-                             summary.read_text().strip())
-        if not match or Decimal(match[1]) > 1:
+        ratio = parse_s3fifo_summary(summary.read_text(), path, size, requests, small, threshold)
+        if ratio is None:
             raise RuntimeError(f"Invalid summary: {summary}")
         slots = int(size * Decimal(ghost))
         row = dict(trace=trace, cache_size_objects=size, requests=requests, config=ident,
                    small_ratio=small, ghost_ratio=ghost, promotion_threshold=threshold,
                    ghost_target_entries=slots, ghost_id_bytes_at_capacity=8 * slots,
-                   miss_ratio=match[1], raw_output=str(summary))
+                   miss_ratio=ratio, raw_output=str(summary))
         self.results[key] = row
         return row
 
@@ -160,6 +168,7 @@ def provenance():
 
 
 def main():
+    use_project_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=["a", "b"])
     parser.add_argument("--output-dir", type=Path, default=Path("results/task4"))
