@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:33:39 cli_parser.c:640  (tid=125374267466304): trace path: results/task5/sequences/twitter_cluster13_evaluation.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task5/run_2/logs/twitter_cluster13_10000_s10_g50_p3.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: small-size-ratio=0.10,ghost-size-ratio=0.50,move-to-main-threshold=3, ignore object size
+[0mresults/task5/sequences/twitter_cluster13_evaluation.txt S3FIFO-0.1000-3 cache size    10000,           180000 req, miss ratio 0.6365, throughput 0.99 MQPS

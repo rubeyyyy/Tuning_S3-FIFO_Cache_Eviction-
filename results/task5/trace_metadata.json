@@ -1,0 +1,78 @@
+[
+  {
+    "trace": "msr_web_2",
+    "family": "Microsoft Cambridge",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2007_msr/msr_web_2.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/14222241",
+      "source_etag": "\"178fd01bcb6d34db6a5e7d65d7f18a92-2\"",
+      "compressed_range_sha256": "27569faa01fca8b82339636e4363cb1390d90e2587e32bd00bfe72bfeb01a06a"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 199776,
+    "prefix_requests": 20000,
+    "prefix_unique": 19786,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 179998,
+    "prefix_sha256": "c3f42cc68b4760d1ef115002ef83cea59bd5fbe8d05052e4cbca74cd73695f91",
+    "evaluation_sha256": "d4557ce9a71957a28903e88f0e1133f598bf53dce70ea64bedbb9a5fa9ed44ae"
+  },
+  {
+    "trace": "wiki_2019u",
+    "family": "Wikimedia CDN",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2019_wiki/wiki_2019u.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/27328797214",
+      "source_etag": "\"4af6cc58a027b0943b12d017aed42cbc-3258\"",
+      "compressed_range_sha256": "ccd7aa46cc0a4fd2e3a9ce668e0a8a0b38390d0e5e9ea18e5794041a1bae93b7"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 152266,
+    "prefix_requests": 20000,
+    "prefix_unique": 17753,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 138577,
+    "prefix_sha256": "b7b041ce2cabe6f6eebe27edb95521e9ee99cf92b52bf97bd202f64f3d5cdf27",
+    "evaluation_sha256": "252b1e2aace1cf64ae833e77f92dbcaf5d90453642b21ecd2eb55858a6e4dc5e"
+  },
+  {
+    "trace": "twitter_cluster13",
+    "family": "Twitter",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2020_twitter/cluster13.oracleGeneral.sample10.zst",
+      "content_range": "bytes 0-4194303/643630230",
+      "source_etag": "\"d7b916b7f515d999ba78b44fb2174652-77\"",
+      "compressed_range_sha256": "5129961add99af8a5544010995c3d369fe255133bdf0fa8574214f84b9bb9c0e"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 125820,
+    "prefix_requests": 20000,
+    "prefix_unique": 12720,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 113169,
+    "prefix_sha256": "bc18bd69d9b8c374a5acd1408148d06b9553dda17336a7127582e2470973204a",
+    "evaluation_sha256": "dda1895e831c06547bfadfe5eccef2d74c9d0310e5e3d07a4e2bdf343c1d8315"
+  },
+  {
+    "trace": "meta_rnha",
+    "family": "Meta CDN",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2022_metaCDN/meta_rnha.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/1020767686",
+      "source_etag": "\"5855ab0903bc2f83d801955610bc9c57-122\"",
+      "compressed_range_sha256": "3bfd58366d19cf1c546ccddca11b3e1b7c771ccab851ae32899cd12ab072846a"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 137662,
+    "prefix_requests": 20000,
+    "prefix_unique": 14818,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 124177,
+    "prefix_sha256": "4c50919935b5dbc3096c906f5d329643033d016a1a9f884554ae0bfe6be8afae",
+    "evaluation_sha256": "ff29b74fa944600d584f2f23474b7ebcb1fde9a573e4b143c399a58b4544857f"
+  }
+]

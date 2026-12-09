@@ -1,0 +1,12 @@
+build/bin/cachesim vendor/libCacheSim/data/cloudPhysicsIO.txt txt s3fifo 1000 --output results/task3/logs/parameter_probe.txt --eviction-params small-size-ratio=0.05,print=1
+parameters: small-size-ratio=0.0500,ghost-size-ratio=0.9000,move-to-main-threshold=2
+
+build/bin/cachesim vendor/libCacheSim/data/cloudPhysicsIO.txt txt s3fifo 1000 --output results/task3/logs/parameter_probe.txt --eviction-params small-size-ratio=0.10,print=1
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.9000,move-to-main-threshold=2
+
+build/bin/cachesim vendor/libCacheSim/data/cloudPhysicsIO.txt txt s3fifo 1000 --output results/task3/logs/parameter_probe.txt --eviction-params small-size-ratio=0.20,print=1
+parameters: small-size-ratio=0.2000,ghost-size-ratio=0.9000,move-to-main-threshold=2
+
+build/bin/cachesim vendor/libCacheSim/data/cloudPhysicsIO.txt txt s3fifo 1000 --output results/task3/logs/parameter_probe.txt --eviction-params small-size-ratio=0.30,print=1
+parameters: small-size-ratio=0.3000,ghost-size-ratio=0.9000,move-to-main-threshold=2
+

@@ -1,0 +1,1 @@
+results/task5/sequences/msr_web_2_evaluation.txt S3FIFO-0.1000-2 cache size     5000,           180000 req, miss ratio 1.0000, throughput 0.84 MQPS

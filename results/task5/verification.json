@@ -1,0 +1,9 @@
+{
+  "repeat_candidate_rows_matching": 144,
+  "repeat_comparison_rows_matching": 12,
+  "independent_implicit_default_runs": 24,
+  "explicit_selector_matches_default": true,
+  "precision_decimal_places": 4,
+  "frozen_checksums_unchanged": true,
+  "replay_input_checksums_unchanged": true
+}

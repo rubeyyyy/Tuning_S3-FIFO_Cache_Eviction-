@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:12:52 cli_parser.c:640  (tid=124757877269056): trace path: vendor/libCacheSim/data/cloudPhysicsIO.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task3/logs/cloudPhysicsIO_10000_020.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: small-size-ratio=0.20, ignore object size
+[0mvendor/libCacheSim/data/cloudPhysicsIO.txt S3FIFO-0.2000-2 cache size    10000,           113872 req, miss ratio 0.6667, throughput 1.67 MQPS

@@ -1,0 +1,12 @@
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.9000,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.0000,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.2500,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.5000,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=1.0000,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.9000,move-to-main-threshold=1
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.9000,move-to-main-threshold=3
+parameters: small-size-ratio=0.2000,ghost-size-ratio=0.9000,move-to-main-threshold=2
+parameters: small-size-ratio=0.1000,ghost-size-ratio=1.0000,move-to-main-threshold=3
+parameters: small-size-ratio=0.2000,ghost-size-ratio=1.0000,move-to-main-threshold=3
+parameters: small-size-ratio=0.1000,ghost-size-ratio=0.5000,move-to-main-threshold=3
+parameters: small-size-ratio=0.2000,ghost-size-ratio=0.5000,move-to-main-threshold=3

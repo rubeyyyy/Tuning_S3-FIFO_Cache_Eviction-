@@ -1,0 +1,1 @@
+vendor/libCacheSim/data/cloudPhysicsIO.txt S3FIFO-0.0500-2 cache size     5000,           113872 req, miss ratio 0.7534, throughput 1.27 MQPS

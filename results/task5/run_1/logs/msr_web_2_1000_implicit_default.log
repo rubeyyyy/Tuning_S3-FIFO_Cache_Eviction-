@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:31:55 cli_parser.c:640  (tid=135898438918720): trace path: results/task5/sequences/msr_web_2_evaluation.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task5/run_1/logs/msr_web_2_1000_implicit_default.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, ignore object size
+[0mresults/task5/sequences/msr_web_2_evaluation.txt S3FIFO-0.1000-2 cache size     1000,           180000 req, miss ratio 1.0000, throughput 0.84 MQPS

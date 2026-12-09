@@ -1,0 +1,1 @@
+results/task5/sequences/wiki_2019u_evaluation.txt S3FIFO-0.1000-2 cache size     5000,           180000 req, miss ratio 0.8838, throughput 0.49 MQPS

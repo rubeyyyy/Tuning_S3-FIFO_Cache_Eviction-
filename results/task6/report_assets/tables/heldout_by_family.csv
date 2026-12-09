@@ -1,0 +1,13 @@
+family,approach,cache_size_objects,cases,mean_miss_ratio,mean_improvement_pp,best_pp,worst_pp,improved,tied,regressed
+Microsoft Cambridge,default,all,3,1.000000,0.0000,0.00,0.00,0,3,0
+Microsoft Cambridge,offline,all,3,1.000000,0.0000,0.00,0.00,0,3,0
+Microsoft Cambridge,selected,all,3,1.000000,0.0000,0.00,0.00,0,3,0
+Wikimedia CDN,default,all,3,0.883233,0.0000,0.00,0.00,0,3,0
+Wikimedia CDN,offline,all,3,0.881500,0.1733,0.19,0.15,3,0,0
+Wikimedia CDN,selected,all,3,0.883233,0.0000,0.00,0.00,0,3,0
+Twitter,default,all,3,0.651800,0.0000,0.00,0.00,0,3,0
+Twitter,offline,all,3,0.643100,0.8700,1.31,0.40,3,0,0
+Twitter,selected,all,3,0.651800,0.0000,0.00,0.00,0,3,0
+Meta CDN,default,all,3,0.744633,0.0000,0.00,0.00,0,3,0
+Meta CDN,offline,all,3,0.738867,0.5767,0.80,0.41,3,0,0
+Meta CDN,selected,all,3,0.744633,0.0000,0.00,0.00,0,3,0

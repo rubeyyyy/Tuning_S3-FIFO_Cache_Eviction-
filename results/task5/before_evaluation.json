@@ -1,0 +1,19 @@
+{
+  "frozen_files_sha256": {
+    "results/task4/phase_c/frozen_selector.json": "87e6798b66f15d537daaadc774fc31b383859231dcdb28a5887e3fad5a6501e6",
+    "results/task4/task5_holdouts.json": "c5b0055d16130c3227fb69b57847d3d26375235699e5a78fcb4215545c625d97",
+    "results/task4/phase_a/candidates.json": "81fd15c1d01175a96a560a4f48083df2b5edfc18fa75a14be6e74e6f3044f1fc",
+    "scripts/task4_selector.py": "e0674737ef11318479e205d4842bb368c67bcb15d202a4130318158f0e4893ca",
+    "scripts/task4_development.py": "66c62d9b913ea3b06109dd5909a467d715878de391cbb1bbcc5c32f67e4ff039",
+    "scripts/run_task4.py": "4edaddf6bffd0f34a7b20e2faf785ac1a7f3da0ca0b1b80e004a5ffa5657b692"
+  },
+  "simulator": {
+    "libCacheSim_revision": "40fb623af3793fbe5736bda9a35488d0f366ef6e",
+    "simulator_sha256": "e5dd11771aa6aa7eb5c43ce39d5d2f4c5c20639a4158bba4e9122f1f1cb7bb33",
+    "bundled_trace_sha256": {
+      "cloudPhysicsIO.txt": "1b48334535801ae862d53e9d7623467186eeb93054462b38021fef273cab0439",
+      "twitter_cluster52.csv": "cf4d37d041569bb30c3bc32b7b54dd40b40438c53ee72e4919acf810063d189a"
+    }
+  },
+  "development_metadata_sha256": "da07e2b976dd8675be312f348b62e10047ddc99d5301b3075b64ecc130307b76"
+}

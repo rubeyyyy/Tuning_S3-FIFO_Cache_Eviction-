@@ -1,0 +1,142 @@
+[
+  {
+    "trace": "cloudphysics",
+    "family": "CloudPhysics",
+    "upstream_format": "txt",
+    "source": {
+      "source_url": "https://github.com/1a1a11a/libCacheSim/blob/40fb623af3793fbe5736bda9a35488d0f366ef6e/data/cloudPhysicsIO.txt",
+      "source_sha256": "1b48334535801ae862d53e9d7623467186eeb93054462b38021fef273cab0439"
+    },
+    "sampled_requests": 113872,
+    "sampled_unique": 48974,
+    "prefix_requests": 20000,
+    "prefix_unique": 13778,
+    "evaluation_requests": 93872,
+    "evaluation_unique": 46095,
+    "evaluation_sha256": "c62b38e7b2ebf07ccf6bafef670cd26bb6b94ea480b99c6273765ba9a3a2022a"
+  },
+  {
+    "trace": "twitter_cluster52",
+    "family": "Twitter",
+    "upstream_format": "csv",
+    "source": {
+      "source_url": "https://github.com/1a1a11a/libCacheSim/blob/40fb623af3793fbe5736bda9a35488d0f366ef6e/data/twitter_cluster52.csv",
+      "source_sha256": "cf4d37d041569bb30c3bc32b7b54dd40b40438c53ee72e4919acf810063d189a"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 39346,
+    "prefix_requests": 20000,
+    "prefix_unique": 6116,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 36040,
+    "evaluation_sha256": "ee7371ce0d43200693ccbe2130751e34ec125b23ce3d246b4794513636e3d1b2"
+  },
+  {
+    "trace": "msr_hm_0",
+    "family": "Microsoft Cambridge",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2007_msr/msr_hm_0.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/18681259",
+      "source_etag": "\"9aa6e092bec8506ecc5f9cb1155c5c52-3\"",
+      "compressed_range_sha256": "0ede6680b4fb3eb2de00bacb9a59d7944bae4861719507bcca465e6f30cf0fc3"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 58916,
+    "prefix_requests": 20000,
+    "prefix_unique": 11777,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 51653,
+    "evaluation_sha256": "7d76809b710271f2034d796cf2ece465530b38515e0f360560c8d2e0af9ad429"
+  },
+  {
+    "trace": "msr_proj_0",
+    "family": "Microsoft Cambridge",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2007_msr/msr_proj_0.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/18489669",
+      "source_etag": "\"b92bc27205ec506b7329e21a234b8172-3\"",
+      "compressed_range_sha256": "f45969e46a5c51b8b7a112aa38e25130faa27466c7c0fe9117cb992f45dae5e8"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 53643,
+    "prefix_requests": 20000,
+    "prefix_unique": 5528,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 52168,
+    "evaluation_sha256": "fb9d0ae2f40f4fcba4bef7f85664ff9f104067534586868a0502a584c528d35a"
+  },
+  {
+    "trace": "wiki_2019t",
+    "family": "Wikimedia CDN",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2019_wiki/wiki_2019t.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/2037025305",
+      "source_etag": "\"90643dfdc643bc0803fe41923ec508de-243\"",
+      "compressed_range_sha256": "33590639eadb19b831c8e33092467e3177f4d1eb577ca411efc6292fa9e7d800"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 141425,
+    "prefix_requests": 20000,
+    "prefix_unique": 17295,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 129368,
+    "evaluation_sha256": "917e7fa911f99ed8a50a17f32e5117b4f1c0e894b49eba01ea5cb9e43c085d51"
+  },
+  {
+    "trace": "twitter_cluster10",
+    "family": "Twitter",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2020_twitter/cluster10.oracleGeneral.sample10.zst",
+      "content_range": "bytes 0-4194303/80873159",
+      "source_etag": "\"27592f92de7e74a6e6ddbe1212626fe2-10\"",
+      "compressed_range_sha256": "bad5f657f88ddd4836e7facf162f18dc8c96573562bf508f5c78200acd3ca5b1"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 100005,
+    "prefix_requests": 20000,
+    "prefix_unique": 10003,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 90003,
+    "evaluation_sha256": "303e511789365314cedd0aeab4cdb89c5b27a327f5d8362a215618ec04c389ce"
+  },
+  {
+    "trace": "twitter_cluster26",
+    "family": "Twitter",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2020_twitter/cluster26.oracleGeneral.sample10.zst",
+      "content_range": "bytes 0-4194303/75039259",
+      "source_etag": "\"0404150f44132c28e4b69d8b5f3407a7-9\"",
+      "compressed_range_sha256": "bf7ad7bb5dec5e9bcc2a7fe2928749e365c575746209d8ea53f6c3ad5263552f"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 15485,
+    "prefix_requests": 20000,
+    "prefix_unique": 2408,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 13975,
+    "evaluation_sha256": "329d007d9a0fe25530fedd07315c6e73987941360a81364157eae7f57931fcac"
+  },
+  {
+    "trace": "meta_reag",
+    "family": "Meta CDN",
+    "upstream_format": "oracleGeneral.zst (24-byte little-endian records)",
+    "source": {
+      "source_url": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2022_metaCDN/meta_reag.oracleGeneral.zst",
+      "content_range": "bytes 0-4194303/350319552",
+      "source_etag": "\"96b1a728828a3475742b87299c62ac16-42\"",
+      "compressed_range_sha256": "c7c2e157beb93cb850165dddbf1fdcee38198d6276480732237430c055bf7cc5"
+    },
+    "sampled_requests": 200000,
+    "sampled_unique": 85653,
+    "prefix_requests": 20000,
+    "prefix_unique": 9764,
+    "evaluation_requests": 180000,
+    "evaluation_unique": 77235,
+    "evaluation_sha256": "b6304dde4e0aaa4f4b0ecdee0e3f53fa7473234bf76666f0cd6a561b420cf2a8"
+  }
+]

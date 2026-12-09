@@ -1,0 +1,7 @@
+trace,cache_size_objects,requests,small_queue_fraction,small_queue_target_objects,miss_ratio,raw_output,default_miss_ratio,improvement_pp,relative_improvement_pct
+cloudPhysicsIO.txt,1000,113872,0.20,200,0.8249,results/task3/logs/cloudPhysicsIO_1000_020.txt,0.8255,0.06,0.0727
+cloudPhysicsIO.txt,5000,113872,0.30,1500,0.7511,results/task3/logs/cloudPhysicsIO_5000_030.txt,0.7525,0.14,0.1860
+cloudPhysicsIO.txt,10000,113872,0.05,500,0.6634,results/task3/logs/cloudPhysicsIO_10000_005.txt,0.6636,0.02,0.0301
+twitter_cluster52.csv,1000,1000000,0.20,200,0.3243,results/task3/logs/twitter_cluster52_1000_020.txt,0.3277,0.34,1.0375
+twitter_cluster52.csv,5000,1000000,0.10,500,0.2322,results/task3/logs/twitter_cluster52_5000_010.txt,0.2322,0.00,0.0000
+twitter_cluster52.csv,10000,1000000,0.10,1000,0.2002,results/task3/logs/twitter_cluster52_10000_010.txt,0.2002,0.00,0.0000

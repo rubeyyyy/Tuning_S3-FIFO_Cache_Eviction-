@@ -1,0 +1,1 @@
+results/task4/phase_b/sequences/cloudphysics.txt S3FIFO-0.1000-2 cache size     5000,            93872 req, miss ratio 0.7374, throughput 1.58 MQPS

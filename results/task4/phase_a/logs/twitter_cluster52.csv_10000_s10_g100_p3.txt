@@ -1,0 +1,1 @@
+vendor/libCacheSim/data/twitter_cluster52.csv S3FIFO-0.1000-3 cache size    10000,          1000000 req, miss ratio 0.1995, throughput 1.31 MQPS

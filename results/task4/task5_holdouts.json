@@ -1,0 +1,6 @@
+{
+  "msr_web_2": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2007_msr/msr_web_2.oracleGeneral.zst",
+  "wiki_2019u": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2019_wiki/wiki_2019u.oracleGeneral.zst",
+  "twitter_cluster13": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2020_twitter/cluster13.oracleGeneral.sample10.zst",
+  "meta_rnha": "https://cache-datasets.s3.amazonaws.com/cache_dataset_oracleGeneral/2022_metaCDN/meta_rnha.oracleGeneral.zst"
+}

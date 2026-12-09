@@ -1,0 +1,1 @@
+results/task5/sequences/meta_rnha_evaluation.txt S3FIFO-0.1000-3 cache size     1000,           180000 req, miss ratio 0.7727, throughput 0.90 MQPS

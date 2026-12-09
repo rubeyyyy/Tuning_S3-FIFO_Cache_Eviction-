@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:22:22 cli_parser.c:640  (tid=138117391290944): trace path: results/task4/phase_b/sequences/msr_proj_0.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task4/phase_b/logs/msr_proj_0_5000_s20_g50_p3.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: small-size-ratio=0.20,ghost-size-ratio=0.50,move-to-main-threshold=3, ignore object size
+[0mresults/task4/phase_b/sequences/msr_proj_0.txt S3FIFO-0.2000-3 cache size     5000,           180000 req, miss ratio 0.4251, throughput 1.87 MQPS

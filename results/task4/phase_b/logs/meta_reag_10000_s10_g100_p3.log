@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:23:02 cli_parser.c:640  (tid=138902380687936): trace path: results/task4/phase_b/sequences/meta_reag.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task4/phase_b/logs/meta_reag_10000_s10_g100_p3.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: small-size-ratio=0.10,ghost-size-ratio=1.00,move-to-main-threshold=3, ignore object size
+[0mresults/task4/phase_b/sequences/meta_reag.txt S3FIFO-0.1000-3 cache size    10000,           180000 req, miss ratio 0.4553, throughput 1.56 MQPS

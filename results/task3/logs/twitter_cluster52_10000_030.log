@@ -1,0 +1,3 @@
+[32m[INFO]  11-24-2026 14:13:01    csv.c:107  (tid=128901976937024): detect csv delimiter ,
+[0m[32m[INFO]  11-24-2026 14:13:01 cli_parser.c:640  (tid=128901976937024): trace path: vendor/libCacheSim/data/twitter_cluster52.csv, trace_type CSV_TRACE, ofilepath results/task3/logs/twitter_cluster52_10000_030.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, trace-type-params: time-col=1,obj-id-col=2,obj-size-col=3,obj-id-is-num=true,has-header=true, eviction-params: small-size-ratio=0.30, ignore object size
+[0mvendor/libCacheSim/data/twitter_cluster52.csv S3FIFO-0.3000-2 cache size    10000,          1000000 req, miss ratio 0.2044, throughput 1.42 MQPS

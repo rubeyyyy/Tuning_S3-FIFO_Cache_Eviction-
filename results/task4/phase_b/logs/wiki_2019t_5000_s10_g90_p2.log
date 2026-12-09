@@ -1,0 +1,2 @@
+[32m[INFO]  11-24-2026 14:22:29 cli_parser.c:640  (tid=128397750350400): trace path: results/task4/phase_b/sequences/wiki_2019t.txt, trace_type PLAIN_TXT_TRACE, ofilepath results/task4/phase_b/logs/wiki_2019t_5000_s10_g90_p2.txt, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: small-size-ratio=0.10,ghost-size-ratio=0.90,move-to-main-threshold=2, ignore object size
+[0mresults/task4/phase_b/sequences/wiki_2019t.txt S3FIFO-0.1000-2 cache size     5000,           180000 req, miss ratio 0.8789, throughput 1.17 MQPS

@@ -1,0 +1,1 @@
+results/task4/phase_b/sequences/meta_reag.txt S3FIFO-0.1000-3 cache size     1000,           180000 req, miss ratio 0.4966, throughput 1.58 MQPS

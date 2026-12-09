@@ -1,0 +1,27 @@
+{
+  "measured_at_utc": "2026-11-24T20:13:02.563009+00:00",
+  "upstream_commit": "40fb623af3793fbe5736bda9a35488d0f366ef6e",
+  "simulator_sha256": "e5dd11771aa6aa7eb5c43ce39d5d2f4c5c20639a4158bba4e9122f1f1cb7bb33",
+  "trace_sha256": {
+    "cloudPhysicsIO.txt": "1b48334535801ae862d53e9d7623467186eeb93054462b38021fef273cab0439",
+    "twitter_cluster52.csv": "cf4d37d041569bb30c3bc32b7b54dd40b40438c53ee72e4919acf810063d189a"
+  },
+  "baseline_sha256": {
+    "results/baseline.csv": "c866bb024ce0053083096d2baa6e7b50f95dcb13419914e9c6b4ab97bec6c914",
+    "results/task2/twitter_baseline.csv": "7d83653d7161fe994049f16e8985dd4ecded2f2195b21068e03a49b2149a978f"
+  },
+  "cache_sizes_objects": [
+    1000,
+    5000,
+    10000
+  ],
+  "small_queue_fractions": [
+    "0.05",
+    "0.10",
+    "0.20",
+    "0.30"
+  ],
+  "ghost_size_ratio": "0.90",
+  "move_to_main_threshold": 2,
+  "miss_ratio_decimal_places": 4
+}

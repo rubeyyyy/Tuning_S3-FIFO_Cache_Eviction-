@@ -1,0 +1,1 @@
+results/task4/phase_b/sequences/twitter_cluster26.txt S3FIFO-0.1000-2 cache size    10000,           180000 req, miss ratio 0.0778, throughput 2.11 MQPS

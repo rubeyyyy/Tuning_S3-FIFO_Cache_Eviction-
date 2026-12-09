@@ -1,0 +1,120 @@
+{
+  "protocol_version": 1,
+  "policy": {
+    "config": "s10_g90_p2"
+  },
+  "evidence": {
+    "gate_passed": false,
+    "inner_mean_improvement_pp": 0.07833333333333332,
+    "inner_improved_traces": 4,
+    "inner_regressed_traces": 1,
+    "inner_worst_case_pp": -1.07,
+    "fitted_policy_before_gate": {
+      "config": "s20_g90_p2",
+      "feature": "capacity_to_prefix_unique",
+      "threshold": 1.4165714627880794,
+      "le": true,
+      "min_value": 0.05782017924255565,
+      "max_value": 4.152823920265781
+    }
+  },
+  "configurations": {
+    "s10_g90_p2": [
+      "0.10",
+      "0.90",
+      2
+    ],
+    "s10_g00_p2": [
+      "0.10",
+      "0.00",
+      2
+    ],
+    "s10_g25_p2": [
+      "0.10",
+      "0.25",
+      2
+    ],
+    "s10_g50_p2": [
+      "0.10",
+      "0.50",
+      2
+    ],
+    "s10_g100_p2": [
+      "0.10",
+      "1.00",
+      2
+    ],
+    "s10_g90_p1": [
+      "0.10",
+      "0.90",
+      1
+    ],
+    "s10_g90_p3": [
+      "0.10",
+      "0.90",
+      3
+    ],
+    "s20_g90_p2": [
+      "0.20",
+      "0.90",
+      2
+    ],
+    "s10_g100_p3": [
+      "0.10",
+      "1.00",
+      3
+    ],
+    "s20_g100_p3": [
+      "0.20",
+      "1.00",
+      3
+    ],
+    "s10_g50_p3": [
+      "0.10",
+      "0.50",
+      3
+    ],
+    "s20_g50_p3": [
+      "0.20",
+      "0.50",
+      3
+    ]
+  },
+  "default_config": "s10_g90_p2",
+  "trace_groups": [
+    "meta_reag",
+    "msr_hm_0",
+    "msr_proj_0",
+    "twitter_cluster10",
+    "twitter_cluster26",
+    "wiki_2019t"
+  ],
+  "screening_exclusions": [
+    "cloudphysics",
+    "twitter_cluster52"
+  ],
+  "capacities_objects": [
+    1000,
+    5000,
+    10000
+  ],
+  "selector_input_features": [
+    "capacity_to_prefix_unique",
+    "one_time_fraction",
+    "unique_request_ratio",
+    "hottest_one_pct_share",
+    "reuse_2_to_4_fraction",
+    "reuse_5_or_more_fraction",
+    "median_gap"
+  ],
+  "prefix_requests": 20000,
+  "max_source_requests": 200000,
+  "evaluation": "Requests after prefix through max_source_requests; cold unit-object cache; no warmup, metadata charge, sampling, or prefetch; one thread.",
+  "task5_holdouts_sha256": "c5b0055d16130c3227fb69b57847d3d26375235699e5a78fcb4215545c625d97",
+  "candidate_sha256": "81fd15c1d01175a96a560a4f48083df2b5edfc18fa75a14be6e74e6f3044f1fc",
+  "source_sha256": {
+    "scripts/task4_selector.py": "e0674737ef11318479e205d4842bb368c67bcb15d202a4130318158f0e4893ca",
+    "scripts/task4_development.py": "66c62d9b913ea3b06109dd5909a467d715878de391cbb1bbcc5c32f67e4ff039",
+    "scripts/run_task4.py": "4edaddf6bffd0f34a7b20e2faf785ac1a7f3da0ca0b1b80e004a5ffa5657b692"
+  }
+}

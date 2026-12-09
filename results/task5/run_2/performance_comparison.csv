@@ -1,0 +1,13 @@
+trace,cache_size_objects,default_config,default_miss_ratio,offline_config,offline_miss_ratio,offline_improvement_pp,offline_relative_improvement_pct,selected_config,selected_miss_ratio,selected_improvement_pp,selected_relative_improvement_pct,offline_small_ratio,offline_ghost_ratio,offline_promotion_threshold,remaining_opportunity_pp,default_raw_output
+msr_web_2,1000,s10_g90_p2,1.0000,s10_g90_p2,1.0000,0.00,0.0000,s10_g90_p2,1.0000,0.00,0.0000,0.10,0.90,2,0.00,results/task5/run_2/logs/msr_web_2_1000_implicit_default.txt
+msr_web_2,5000,s10_g90_p2,1.0000,s10_g90_p2,1.0000,0.00,0.0000,s10_g90_p2,1.0000,0.00,0.0000,0.10,0.90,2,0.00,results/task5/run_2/logs/msr_web_2_5000_implicit_default.txt
+msr_web_2,10000,s10_g90_p2,1.0000,s10_g90_p2,1.0000,0.00,0.0000,s10_g90_p2,1.0000,0.00,0.0000,0.10,0.90,2,0.00,results/task5/run_2/logs/msr_web_2_10000_implicit_default.txt
+wiki_2019u,1000,s10_g90_p2,0.9115,s20_g100_p3,0.9100,0.15,0.1646,s10_g90_p2,0.9115,0.00,0.0000,0.20,1.00,3,0.15,results/task5/run_2/logs/wiki_2019u_1000_implicit_default.txt
+wiki_2019u,5000,s10_g90_p2,0.8786,s10_g90_p1,0.8767,0.19,0.2163,s10_g90_p2,0.8786,0.00,0.0000,0.10,0.90,1,0.19,results/task5/run_2/logs/wiki_2019u_5000_implicit_default.txt
+wiki_2019u,10000,s10_g90_p2,0.8596,s10_g90_p1,0.8578,0.18,0.2094,s10_g90_p2,0.8596,0.00,0.0000,0.10,0.90,1,0.18,results/task5/run_2/logs/wiki_2019u_10000_implicit_default.txt
+twitter_cluster13,1000,s10_g90_p2,0.6747,s10_g90_p1,0.6616,1.31,1.9416,s10_g90_p2,0.6747,0.00,0.0000,0.10,0.90,1,1.31,results/task5/run_2/logs/twitter_cluster13_1000_implicit_default.txt
+twitter_cluster13,5000,s10_g90_p2,0.6451,s20_g90_p2,0.6361,0.90,1.3951,s10_g90_p2,0.6451,0.00,0.0000,0.20,0.90,2,0.90,results/task5/run_2/logs/twitter_cluster13_5000_implicit_default.txt
+twitter_cluster13,10000,s10_g90_p2,0.6356,s20_g90_p2,0.6316,0.40,0.6293,s10_g90_p2,0.6356,0.00,0.0000,0.20,0.90,2,0.40,results/task5/run_2/logs/twitter_cluster13_10000_implicit_default.txt
+meta_rnha,1000,s10_g90_p2,0.7692,s20_g90_p2,0.7612,0.80,1.0400,s10_g90_p2,0.7692,0.00,0.0000,0.20,0.90,2,0.80,results/task5/run_2/logs/meta_rnha_1000_implicit_default.txt
+meta_rnha,5000,s10_g90_p2,0.7379,s20_g90_p2,0.7327,0.52,0.7047,s10_g90_p2,0.7379,0.00,0.0000,0.20,0.90,2,0.52,results/task5/run_2/logs/meta_rnha_5000_implicit_default.txt
+meta_rnha,10000,s10_g90_p2,0.7268,s20_g90_p2,0.7227,0.41,0.5641,s10_g90_p2,0.7268,0.00,0.0000,0.20,0.90,2,0.41,results/task5/run_2/logs/meta_rnha_10000_implicit_default.txt

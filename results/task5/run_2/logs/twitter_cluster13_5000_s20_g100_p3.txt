@@ -1,0 +1,1 @@
+results/task5/sequences/twitter_cluster13_evaluation.txt S3FIFO-0.2000-3 cache size     5000,           180000 req, miss ratio 0.6370, throughput 0.82 MQPS
